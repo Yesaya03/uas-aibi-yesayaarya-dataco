@@ -70,4 +70,3 @@ HistGradientBoosting pada ambang 0,39: recall 0,854, precision 0,655, F1 0,741.
 - **Dashboard KPI:** OTD, tingkat terlambat, penjualan berisiko, SLA gap; filter periode, market, moda, dan departemen
 - **Simulasi SLA:** ubah janji hari per moda dan lihat dampaknya ke OTD
 - **Prediksi pesanan:** form input yang menghasilkan probabilitas terlambat dan keputusan
-- **Daftar prioritas:** urutan pesanan periode uji berdasarkan skor risiko, dapat diunduh (CSV)

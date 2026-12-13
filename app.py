@@ -48,8 +48,6 @@ markets = st.sidebar.multiselect("Market", sorted(df["Market"].unique()), defaul
 modes = st.sidebar.multiselect("Shipping Mode", MODE_ORDER, default=MODE_ORDER)
 depts = st.sidebar.multiselect("Department", sorted(df["Department Name"].unique()),
                                default=sorted(df["Department Name"].unique()))
-st.sidebar.caption("Data: DataCo Smart Supply Chain (Kaggle). Pesanan batal/fraud tidak disertakan. "
-                   "Unit = baris item pesanan.")
 
 f = df[(df["order_dt"].dt.date >= d0) & (df["order_dt"].dt.date <= d1) & df["Market"].isin(markets)
        & df["Shipping Mode"].isin(modes) & df["Department Name"].isin(depts)]
@@ -59,8 +57,7 @@ if f.empty:
     st.warning("Tidak ada data untuk kombinasi filter ini.")
     st.stop()
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(
-    ["📊 Dashboard KPI", "🎯 Simulasi SLA", "🔮 Prediksi Pesanan", "📋 Prioritas Pesanan", "ℹ️ Tentang Model"])
+tab1, tab2, tab3 = st.tabs(["📊 Dashboard KPI", "🎯 Simulasi SLA", "🔮 Prediksi Pesanan"])
 
 # ---------------- Tab 1: KPI ----------------
 with tab1:
@@ -179,38 +176,3 @@ with tab3:
                     "sedangkan pukul 12.00 ke atas selalu terlambat (cut-off tersembunyi).")
         if mode == "First Class":
             st.warning("First Class secara historis selalu tiba 2 hari (janji 1 hari), sehingga hampir pasti terlambat.")
-
-# ---------------- Tab 4: Prioritas ----------------
-with tab4:
-    st.subheader("Daftar prioritas tindakan proaktif")
-    st.caption("Pesanan pada periode uji (≥ 1 Jul 2017) yang tidak dipakai melatih model, diurutkan dari skor risiko tertinggi.")
-    tp = f[f["is_test_period"] == 1]
-    if tp.empty:
-        st.info("Filter periode tidak mencakup periode uji (≥ 1 Jul 2017).")
-    else:
-        orders = (tp.groupby("Order Id").agg(tanggal=("order_dt", "first"), moda=("Shipping Mode", "first"),
-                                             market=("Market", "first"), negara=("Order Country", "first"),
-                                             nilai=("Order Item Total", "sum"), skor_risiko=("risk_score", "max"),
-                                             aktual_terlambat=("Late_delivery_risk", "max"))
-                    .sort_values(["skor_risiko", "nilai"], ascending=False).reset_index())
-        pct = st.slider("Porsi pesanan yang ditindak (%)", 5, 100, 20, 5)
-        n = max(1, int(len(orders) * pct / 100))
-        top = orders.head(n)
-        caught = top["aktual_terlambat"].sum() / max(1, orders["aktual_terlambat"].sum())
-        q1, q2, q3 = st.columns(3)
-        q1.metric("Pesanan ditindak", f"{n:,} dari {len(orders):,}")
-        q2.metric("Pesanan terlambat yang tertangkap", f"{caught:.1%}")
-        q3.metric("Presisi daftar", f"{top['aktual_terlambat'].mean():.1%}")
-        st.dataframe(top.head(200).style.format({"nilai": "${:,.2f}", "skor_risiko": "{:.1%}"}),
-                     width="stretch", height=380)
-        st.download_button("Unduh daftar (CSV)", top.to_csv(index=False).encode(), "prioritas_pesanan.csv", "text/csv")
-
-# ---------------- Tab 5: Tentang model ----------------
-with tab5:
-    st.subheader(f"Model: {meta['model']}")
-    st.write(f"Dilatih pada pesanan sebelum **{meta['cutoff']}**, diuji pada pesanan sesudahnya (out-of-time). "
-             f"Ambang keputusan **{THRESH}** dipilih agar recall kelas terlambat ≥ 0,80 pada validasi silang.")
-    st.dataframe(pd.DataFrame(meta["test_metrics"]).set_index("model"), width="stretch")
-    st.json(meta["best_at_threshold"])
-    st.warning("Catatan jujur: setelah kolom yang membocorkan informasi pasca-pengiriman dibuang, model hanya sedikit "
-               "lebih baik daripada baseline 'tebak dari Shipping Mode'. Perbaikan terbesar datang dari kalibrasi SLA.")
