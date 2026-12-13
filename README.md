@@ -1,6 +1,6 @@
 # Prediksi Risiko Keterlambatan Pengiriman — DataCo Smart Supply Chain
 
-Project UAS mata kuliah **Kecerdasan Buatan dan Inteligensia Bisnis** (Ganjil 2026/2027).
+Project UAS mata kuliah **Kecerdasan Buatan dan Inteligensia Bisnis** 
 
 **Masalah bisnis:** sekitar 57% pesanan DataCo terlambat dibanding janji pengiriman. Project ini (1) mencari akar penyebab keterlambatan dan (2) membangun model yang memberi skor risiko keterlambatan **saat pesanan dibuat**, dengan alur CRISP-DM.
 
