@@ -1,0 +1,435 @@
+{
+  "raw": {
+    "rows": 180519,
+    "cols": 53,
+    "orders": 65752,
+    "customers": 20652,
+    "products": 118,
+    "date_min": "2015-01-01 00:00:00",
+    "date_max": "2018-01-31 23:38:00",
+    "missing": {
+      "Customer Lname": 8,
+      "Customer Zipcode": 3,
+      "Order Zipcode": 155679,
+      "Product Description": 180519
+    },
+    "dup_rows": 0,
+    "repeat_order_product": 20756,
+    "redundant_pairs": 6,
+    "outliers": {
+      "Sales": 488,
+      "Order Item Total": 1943,
+      "Order Item Product Price": 2048,
+      "Order Item Quantity": 0,
+      "Order Item Discount Rate": 0,
+      "Order Item Profit Ratio": 17300,
+      "Order Profit Per Order": 18942
+    },
+    "neg_profit_share": 0.18714927514555255,
+    "rule_agreement": 0.9754984239886106,
+    "canceled_rows": 7754,
+    "canceled_by_status": {
+      "SUSPECTED_FRAUD": 4062,
+      "CANCELED": 3692
+    }
+  },
+  "clean": {
+    "rows": 172765,
+    "orders": 62897,
+    "late_rate": 0.5728996035076549,
+    "otd": 0.4271003964923451,
+    "sales_total": 31644665.075944044,
+    "sales_late": 18082555.296255536,
+    "sla_gap": 0.5654964836627789,
+    "monthly_late_min": 0.5516619943932719,
+    "monthly_late_max": 0.5931048720066061,
+    "vol_sep17": 4931,
+    "vol_oct17": 2169,
+    "mode": [
+      {
+        "Shipping Mode": "Same Day",
+        "n_baris": 9293,
+        "porsi": 0.0537898301160536,
+        "hari_dijanjikan": 0,
+        "hari_aktual_min": 0,
+        "hari_aktual_max": 1,
+        "hari_aktual_rata2": 0.47928548369740664,
+        "tingkat_terlambat": 0.47928548369740664,
+        "sla_gap_rata2": 0.47928548369740664,
+        "penjualan_terlambat": 787236.728288358
+      },
+      {
+        "Shipping Mode": "First Class",
+        "n_baris": 26513,
+        "porsi": 0.15346279628396955,
+        "hari_dijanjikan": 1,
+        "hari_aktual_min": 2,
+        "hari_aktual_max": 2,
+        "hari_aktual_rata2": 2.0,
+        "tingkat_terlambat": 1.0,
+        "sla_gap_rata2": 1.0,
+        "penjualan_terlambat": 4860949.749736162
+      },
+      {
+        "Shipping Mode": "Second Class",
+        "n_baris": 33806,
+        "porsi": 0.19567620756518972,
+        "hari_dijanjikan": 2,
+        "hari_aktual_min": 2,
+        "hari_aktual_max": 6,
+        "hari_aktual_rata2": 3.9931668934508666,
+        "tingkat_terlambat": 0.7982902443353251,
+        "sla_gap_rata2": 1.9931668934508666,
+        "penjualan_terlambat": 4918062.800831881
+      },
+      {
+        "Shipping Mode": "Standard Class",
+        "n_baris": 103153,
+        "porsi": 0.5970711660347872,
+        "hari_dijanjikan": 4,
+        "hari_aktual_min": 2,
+        "hari_aktual_max": 6,
+        "hari_aktual_rata2": 3.9936986806006614,
+        "tingkat_terlambat": 0.39769080879858076,
+        "sla_gap_rata2": -0.006301319399338846,
+        "penjualan_terlambat": 7516306.017399134
+      }
+    ],
+    "market_range_within_mode": {
+      "Same Day": 0.04969595796401144,
+      "First Class": 0.0,
+      "Second Class": 0.013113583538813867,
+      "Standard Class": 0.004817902727880408
+    },
+    "sameday_late_before12": 0.0,
+    "sameday_late_from12": 1.0,
+    "n_features_cat": 8,
+    "n_features_num": 12
+  },
+  "split": {
+    "train_rows": 149478,
+    "test_rows": 23287,
+    "train_late": 0.5723049545752552,
+    "test_late": 0.5767166230085455,
+    "overlap_orders": 0
+  },
+  "cv": [
+    {
+      "model": "Baseline (Shipping Mode)",
+      "roc_auc_mean": 0.7404263605927296,
+      "accuracy_mean": 0.6970323066331124,
+      "precision_mean": 0.8862357883122417,
+      "recall_mean": 0.5398724633932612,
+      "f1_mean": 0.6709846110428448,
+      "roc_auc_std": 0.0036616676718663936,
+      "detik": 0.5731685161590576
+    },
+    {
+      "model": "Logistic Regression",
+      "roc_auc_mean": 0.7450873279036728,
+      "accuracy_mean": 0.70415708816376,
+      "precision_mean": 0.8740042796505504,
+      "recall_mean": 0.5643831010760281,
+      "f1_mean": 0.6858655427211249,
+      "roc_auc_std": 0.005163218605179954,
+      "detik": 6.274236440658569
+    },
+    {
+      "model": "Random Forest",
+      "roc_auc_mean": 0.7716661483327305,
+      "accuracy_mean": 0.7199052407715649,
+      "precision_mean": 0.882280491594976,
+      "recall_mean": 0.5891533596206477,
+      "f1_mean": 0.7065109429864795,
+      "roc_auc_std": 0.004617847812417974,
+      "detik": 43.480889320373535
+    },
+    {
+      "model": "HistGradientBoosting",
+      "roc_auc_mean": 0.7720723876994109,
+      "accuracy_mean": 0.7136969760766912,
+      "precision_mean": 0.8465190164918022,
+      "recall_mean": 0.6103619878508543,
+      "f1_mean": 0.7092902025251707,
+      "roc_auc_std": 0.004195639332281178,
+      "detik": 13.524978160858154
+    }
+  ],
+  "tuning": [
+    {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "max_iter": 300,
+      "cv_auc": 0.7700751661819961
+    },
+    {
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "max_iter": 200,
+      "cv_auc": 0.7688991802422279
+    },
+    {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "max_iter": 300,
+      "cv_auc": 0.7687735715133929
+    },
+    {
+      "learning_rate": 0.03,
+      "max_leaf_nodes": 63,
+      "max_iter": 400,
+      "cv_auc": 0.7680195740587341
+    }
+  ],
+  "best_params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "max_iter": 300
+  },
+  "best_model": "HistGradientBoosting",
+  "threshold": 0.39,
+  "thr_table": [
+    {
+      "threshold": 0.3,
+      "precision": 0.5945165228253464,
+      "recall": 0.9791693455059791,
+      "f1": 0.7398329822516042
+    },
+    {
+      "threshold": 0.39,
+      "precision": 0.6478745499233622,
+      "recall": 0.835026359778835,
+      "f1": 0.7296405625976732
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.6703991921112035,
+      "recall": 0.7915298023308824,
+      "f1": 0.7259462559836184
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.8585189744954831,
+      "recall": 0.603212269278876,
+      "f1": 0.7085696239032228
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.8855559293821826,
+      "recall": 0.58459092662513,
+      "f1": 0.7042670046472328
+    }
+  ],
+  "test": [
+    {
+      "model": "Baseline (Shipping Mode)",
+      "roc_auc": 0.7504037558380446,
+      "accuracy@0.5": 0.6990166187143041,
+      "precision@0.5": 0.891285801340646,
+      "recall@0.5": 0.5445271779597916,
+      "f1@0.5": 0.6760342038363762,
+      "brier": 0.18626767947552328
+    },
+    {
+      "model": "Logistic Regression",
+      "roc_auc": 0.7540438320099538,
+      "accuracy@0.5": 0.6967836131747327,
+      "precision@0.5": 0.8049411088767595,
+      "recall@0.5": 0.6259121370067015,
+      "f1@0.5": 0.7042265320655133,
+      "brier": 0.18834145393225465
+    },
+    {
+      "model": "Random Forest",
+      "roc_auc": 0.7853016830172586,
+      "accuracy@0.5": 0.7288615965989608,
+      "precision@0.5": 0.8861515085739092,
+      "recall@0.5": 0.6079672375279226,
+      "f1@0.5": 0.7211623388093976,
+      "brier": 0.1762150888743981
+    },
+    {
+      "model": "HistGradientBoosting",
+      "roc_auc": 0.7854409152896848,
+      "accuracy@0.5": 0.7272727272727273,
+      "precision@0.5": 0.8750662286743669,
+      "recall@0.5": 0.6148920327624721,
+      "f1@0.5": 0.7222635238553374,
+      "brier": 0.17328252248244916
+    }
+  ],
+  "best_at_threshold": {
+    "threshold": 0.39,
+    "accuracy": 0.6558594924206639,
+    "precision": 0.6546191618134064,
+    "recall": 0.8536857781087118,
+    "f1": 0.7410160289555325,
+    "porsi_pesanan_ditandai": 0.7520934426933482
+  },
+  "cm": {
+    "tn": 3808,
+    "fp": 6049,
+    "fn": 1965,
+    "tp": 11465
+  },
+  "error_by_mode": [
+    {
+      "Shipping Mode": "Same Day",
+      "n_uji": 1326.0,
+      "aktual_terlambat": 0.5588235294117647,
+      "rata2_skor_model": 0.5581900876580287,
+      "akurasi_model": 1.0,
+      "akurasi_maks_jika_hanya_tahu_moda": 0.5588235294117647,
+      "porsi_dari_seluruh_kesalahan": 0.0
+    },
+    {
+      "Shipping Mode": "First Class",
+      "n_uji": 3506.0,
+      "aktual_terlambat": 1.0,
+      "rata2_skor_model": 0.9998950595079914,
+      "akurasi_model": 1.0,
+      "akurasi_maks_jika_hanya_tahu_moda": 1.0,
+      "porsi_dari_seluruh_kesalahan": 0.0
+    },
+    {
+      "Shipping Mode": "Second Class",
+      "n_uji": 4699.0,
+      "aktual_terlambat": 0.8101723771015109,
+      "rata2_skor_model": 0.7980339989394172,
+      "akurasi_model": 0.8101723771015109,
+      "akurasi_maks_jika_hanya_tahu_moda": 0.8101723771015109,
+      "porsi_dari_seluruh_kesalahan": 0.11130521587222361
+    },
+    {
+      "Shipping Mode": "Standard Class",
+      "n_uji": 13756.0,
+      "aktual_terlambat": 0.39081128234952023,
+      "rata2_skor_model": 0.40107507173010704,
+      "akurasi_model": 0.48226228554812445,
+      "akurasi_maks_jika_hanya_tahu_moda": 0.6091887176504798,
+      "porsi_dari_seluruh_kesalahan": 0.8886947841277764
+    }
+  ],
+  "importance": [
+    {
+      "fitur": "Shipping Mode",
+      "penurunan_AUC": 0.27532396654673186,
+      "std": 0.005505523488337471
+    },
+    {
+      "fitur": "order_hour",
+      "penurunan_AUC": 0.04423364625529216,
+      "std": 0.0020961132368431177
+    },
+    {
+      "fitur": "order_value",
+      "penurunan_AUC": 0.003777939403280728,
+      "std": 0.0010222080861145538
+    },
+    {
+      "fitur": "order_dow",
+      "penurunan_AUC": 0.0013602359518269935,
+      "std": 0.0007120889173517665
+    },
+    {
+      "fitur": "Type",
+      "penurunan_AUC": 0.0013005993523205416,
+      "std": 0.0004745758572164206
+    },
+    {
+      "fitur": "Customer Segment",
+      "penurunan_AUC": 0.0011420800560015376,
+      "std": 0.0003934293357216639
+    },
+    {
+      "fitur": "Order Country",
+      "penurunan_AUC": 0.0006714544208052287,
+      "std": 0.0019701403466199628
+    },
+    {
+      "fitur": "items_in_order",
+      "penurunan_AUC": 0.0005004632015656707,
+      "std": 0.00038875666161961064
+    },
+    {
+      "fitur": "Order Item Total",
+      "penurunan_AUC": 0.00047891670239010866,
+      "std": 0.0006911337267727303
+    },
+    {
+      "fitur": "Order Item Product Price",
+      "penurunan_AUC": 0.0002806503767425417,
+      "std": 0.00014751563995682562
+    }
+  ],
+  "gains": [
+    {
+      "porsi_pesanan_ditindak": 0.1,
+      "tertangkap_model": 0.17334326135517497,
+      "tertangkap_baseline": 0.17334326135517497,
+      "tertangkap_acak": 0.1,
+      "presisi_model": 1.0
+    },
+    {
+      "porsi_pesanan_ditindak": 0.2,
+      "tertangkap_model": 0.34005956813104987,
+      "tertangkap_baseline": 0.33060312732688013,
+      "tertangkap_acak": 0.2,
+      "presisi_model": 0.9806742538114666
+    },
+    {
+      "porsi_pesanan_ditindak": 0.3,
+      "tertangkap_model": 0.4796723752792256,
+      "tertangkap_baseline": 0.4715562174236783,
+      "tertangkap_acak": 0.3,
+      "presisi_model": 0.9221299742341826
+    },
+    {
+      "porsi_pesanan_ditindak": 0.5,
+      "tertangkap_model": 0.6811615785554728,
+      "tertangkap_baseline": 0.6606105733432613,
+      "tertangkap_acak": 0.5,
+      "presisi_model": 0.7857081508202354
+    }
+  ],
+  "order_gains20": {
+    "n_orders": 13071,
+    "n_top": 2614,
+    "caught": 0.3413078149920255,
+    "precision": 0.9824024483550114
+  },
+  "sla": [
+    {
+      "skenario": "Saat ini",
+      "OTD": 0.4271003964923451,
+      "terlambat_Same Day": 0.47928548369740664,
+      "terlambat_First Class": 1.0,
+      "terlambat_Second Class": 0.7982902443353251,
+      "terlambat_Standard Class": 0.39769080879858076
+    },
+    {
+      "skenario": "A: First Class dijanjikan 2 hari",
+      "OTD": 0.5805631927763146,
+      "terlambat_Same Day": 0.47928548369740664,
+      "terlambat_First Class": 0.0,
+      "terlambat_Second Class": 0.7982902443353251,
+      "terlambat_Standard Class": 0.39769080879858076
+    },
+    {
+      "skenario": "B: A + Second Class 4 hari",
+      "OTD": 0.6588082076809538,
+      "terlambat_Same Day": 0.47928548369740664,
+      "terlambat_First Class": 0.0,
+      "terlambat_Second Class": 0.3984203987457848,
+      "terlambat_Standard Class": 0.39769080879858076
+    },
+    {
+      "skenario": "C: B + Standard 5 hari, Same Day 1 hari",
+      "OTD": 0.8016901571498857,
+      "terlambat_Same Day": 0.0,
+      "terlambat_First Class": 0.0,
+      "terlambat_Second Class": 0.3984203987457848,
+      "terlambat_Standard Class": 0.20156466607854354
+    }
+  ]
+}
