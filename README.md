@@ -26,8 +26,7 @@ https://www.kaggle.com/datasets/shashwatwork/dataco-smart-supply-chain-for-big-d
 180.519 baris item pesanan × 53 kolom, Jan 2015 – Jan 2018.
 
 ## Demo online
-Dashboard: [isi tautan https://....streamlit.app setelah deploy]
-
+Dashboard: https://uas-aibi-yesayaarya-dataco-m4ubvjorvc3elzgjs7wf89.streamlit.app/
 ## Cara menjalankan
 ```bash
 # 0. butuh Python 3.11 atau lebih baru
